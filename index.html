@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Viaturas</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Controle de Viaturas</h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="view-painel">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Painel Principal
+                </a>
+                <a href="#" class="nav-item" data-target="view-frota">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
+                    Viaturas
+                </a>
+
+                <a href="#" class="nav-item" data-target="view-historico">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Histórico
+                </a>
+            </nav>
+            
+            <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 24px; gap: 12px;">
+                <img src="brasao.png" alt="Brasão Polícia Penal SC" style="max-width: 130px; opacity: 0.95; filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.08));">
+                <span style="font-size: 0.65rem; font-weight: 700; color: #a1a1aa; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); text-align: center;">
+                    Coordenação de Atividades Operacionais
+                </span>
+            </div>
+            <div class="sidebar-footer" style="text-align: center; display: flex; flex-direction: column; gap: 4px;">
+                <div class="user-info" style="justify-content: center; padding-bottom: 2px;">
+                    <span style="font-weight: 700; font-size: 0.8rem; text-align: center; width: 100%; color: var(--text-main);">Presídio Regional de Blumenau</span>
+                </div>
+                <p style="font-size: 0.65rem; color: #71717a; margin-top: 2px; line-height: 1.3;">SR07 – Superintendência Regional<br>do Médio Vale do Itajaí</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- VIEW: Painel -->
+            <div id="view-painel" class="view active">
+                <div class="dashboard-header">
+                    <header class="view-header">
+                        <h2 style="font-size: 2.2rem; margin-bottom: 4px;">Painel de Controle</h2>
+                        <p class="subtitle">Acompanhe as viaturas em tempo real</p>
+                    </header>
+                    <div style="display:flex; gap:16px; margin-bottom: 24px;">
+                        <button class="btn btn-danger" id="btn-saida">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            Registrar Saída
+                        </button>
+                        <button class="btn btn-success" id="btn-retorno">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="7" x2="7" y2="17"></line><polyline points="17 17 7 17 7 7"></polyline></svg>
+                            Registrar Retorno
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-row">
+                            <div>
+                                <h3>Total de Viaturas</h3>
+                                <span class="stat-value" id="stat-count-total">0</span>
+                            </div>
+                            <div class="stat-icon-box stat-icon-blue">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><circle cx="5" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle><path d="M5 11v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-row">
+                            <div>
+                                <h3>No Pátio</h3>
+                                <div style="display:flex; flex-direction:column; gap:0;">
+                                  <span class="stat-value" id="stat-count-patio">0</span>
+                                  <span style="font-size: 0.85rem; color: var(--text-muted);">Disponíveis</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon-box stat-icon-green">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><circle cx="5" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle><path d="M5 11v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-row">
+                            <div>
+                                <h3>Em Serviço</h3>
+                                <div style="display:flex; flex-direction:column; gap:0;">
+                                  <span class="stat-value" id="stat-count-rua">0</span>
+                                  <span style="font-size: 0.85rem; color: var(--text-muted);">Em andamento</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon-box stat-icon-red">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-row">
+                            <div>
+                                <h3>Saídas Hoje</h3>
+                                <span class="stat-value" id="stat-count-hoje">0</span>
+                            </div>
+                            <div class="stat-icon-box stat-icon-yellow">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="card full-height" style="margin-top: 24px;">
+                    <div class="card-header" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+                        <h2 style="font-size: 1.25rem;">Viaturas</h2>
+                        <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 400;">Status em tempo real</span>
+                    </div>
+                    <div class="card-body" style="padding-top: 0;">
+                        <ul id="lista-mista" class="lista-viaturas empty">
+                            <li class="empty-state">Nenhuma viatura na rua no momento.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW: Viaturas -->
+            <div id="view-frota" class="view hidden">
+                <div style="display:flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                    <header class="view-header" style="margin-bottom: 0;">
+                        <h2 style="font-size: 2.2rem; margin-bottom: 4px;">Viaturas</h2>
+                        <p class="subtitle"><span id="count-frota">0</span> viaturas cadastradas</p>
+                    </header>
+                    <div style="margin-bottom: 8px;">
+                        <button class="btn btn-primary" id="btn-nova-viatura" style="padding: 10px 20px; font-size: 0.95rem; font-weight: 600;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Nova Viatura
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="lista-frota" class="car-grid">
+                    <div class="empty-state" style="padding: 24px; text-align:center; grid-column: 1 / -1;">Carregando frota...</div>
+                </div>
+            </div>
+
+
+            <!-- VIEW: Histórico -->
+            <div id="view-historico" class="view hidden">
+                <div class="dashboard-header" style="align-items: center; justify-content: space-between;">
+                    <header class="view-header">
+                        <h2 style="font-size: 2.2rem; margin-bottom: 4px;">Histórico</h2>
+                        <p class="subtitle">Todas as movimentações registradas</p>
+                    </header>
+                    
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <div style="position:relative; width: 300px;">
+                            <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="search-historico" placeholder="Buscar por placa, motorista..." style="width:100%; padding: 10px 10px 10px 36px; border: 1px solid var(--border); border-radius: var(--radius-sm); outline:none; background-color: var(--bg-card); color: var(--text-main);">
+                        </div>
+                        
+                        <button id="btn-export-excel" class="btn btn-success" style="padding: 10px 16px; background-color: #10b981; border-color: #10b981;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h2"></path><path d="M8 17h2"></path><path d="M14 13h2"></path><path d="M14 17h2"></path></svg>
+                            Excel
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card full-height table-container" style="padding:0; overflow-x: auto;">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Motorista</th>
+                                <th>Destino</th>
+                                <th>Saída</th>
+                                <th>Retorno</th>
+                                <th>KM Saída</th>
+                                <th>KM Retorno</th>
+                                <th>Status</th>
+                                <th style="width:40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-historico">
+                            <tr><td colspan="9" class="empty-state" style="padding: 20px;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- MODAL FROTA (CADASTRAR/EDITAR) -->
+        <div id="modal-frota" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="modal-frota-title">Cadastrar Nova Viatura</h2>
+                    <button class="btn-close" id="close-frota">&times;</button>
+                </div>
+                <form id="form-frota" class="modal-body">
+                    <input type="hidden" id="frota-original-placa">
+                    <div class="form-group">
+                        <label for="frota-placa">Placa</label>
+                        <input type="text" id="frota-placa" placeholder="EX: ABC-1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="frota-modelo">Modelo do Veículo</label>
+                        <input type="text" id="frota-modelo" placeholder="EX: Renault Duster" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="frota-tipo">Tipo</label>
+                        <input type="text" id="frota-tipo" placeholder="Ex: Carro, Caminhonete, Moto, Van" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="frota-km">KM Atual</label>
+                        <input type="number" id="frota-km" placeholder="Ex: 50200" required min="0">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-frota">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar Viatura</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Saída -->
+        <div id="modal-saida" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Registrar Saída</h2>
+                    <button class="btn-close" id="close-saida">&times;</button>
+                </div>
+                <form id="form-saida" class="modal-body">
+                    <div class="form-group">
+                        <label for="saida-placa">Selecione a Viatura Cadastrada</label>
+                        <select id="saida-placa" required>
+                            <option value="">(Carregando viaturas...)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="saida-nome">Nome do Condutor</label>
+                        <input type="text" id="saida-nome" placeholder="Nome completo" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="saida-matricula">Matrícula do Condutor</label>
+                        <input type="text" id="saida-matricula" placeholder="123456-7" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="saida-destino">Destino</label>
+                        <input type="text" id="saida-destino" placeholder="Ex: Fórum da Comarca" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="saida-km">Quilometragem de saída</label>
+                        <input type="number" id="saida-km" placeholder="Ex: 50200" required min="0">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-saida">Cancelar</button>
+                        <button type="submit" class="btn btn-danger">Confirmar Saída</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Retorno -->
+        <div id="modal-retorno" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Registrar Retorno</h2>
+                    <button class="btn-close" id="close-retorno">&times;</button>
+                </div>
+                <form id="form-retorno" class="modal-body">
+                    <div class="form-group">
+                        <label for="retorno-placa">Selecione a Viatura na Rua</label>
+                        <select id="retorno-placa" required>
+                            <option value="">Nenhuma viatura na rua</option>
+                        </select>
+                    </div>
+                    <div id="retorno-infos" class="info-box hidden" style="margin-bottom: 8px;">
+                        <p><strong>Saiu com:</strong> <span id="info-condutor">-</span></p>
+                        <p><strong>Saiu com KM:</strong> <span id="info-km">-</span></p>
+                        <p><strong>Hora de Saída:</strong> <span id="info-hora">-</span></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="retorno-nome">Nome do Condutor (De quem está retornando)</label>
+                        <input type="text" id="retorno-nome" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="retorno-matricula">Matrícula do Condutor do Retorno</label>
+                        <input type="text" id="retorno-matricula" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="retorno-km">Quilometragem de Retorno (KM Final)</label>
+                        <input type="number" id="retorno-km" placeholder="Deve ser maior ou igual à KM de saída" required min="0">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-retorno">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Confirmar Retorno</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Modal: Editar Histórico -->
+        <div id="modal-editar-historico" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="modal-editar-historico-title">Editar Movimentação</h2>
+                    <button class="close-modal" id="close-editar-historico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                </div>
+                <form id="form-editar-historico" class="modal-body">
+                    <input type="hidden" id="edit-hist-id">
+                    
+                    <div class="form-group">
+                        <label>Viatura (Placa)</label>
+                        <input type="text" id="edit-hist-placa" class="form-control" readonly style="background-color: var(--bg-body); cursor: not-allowed; color: var(--text-muted);">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>Motorista (Saída)</label>
+                            <input type="text" id="edit-hist-condutor" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Motorista (Retorno)</label>
+                            <input type="text" id="edit-hist-condutor-ret" class="form-control" placeholder="Acione se finalizada">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Destino</label>
+                        <input type="text" id="edit-hist-destino" class="form-control" required placeholder="Ex: FORUM - AUDIENCIA">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>KM Saída</label>
+                            <input type="number" id="edit-hist-km-saida" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>KM Retorno</label>
+                            <input type="number" id="edit-hist-km-ret" class="form-control" placeholder="Acione se finalizada">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-editar-historico">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    <!-- Área de Impressão (Hidden) -->
+    <div id="print-area" class="print-area hidden">
+        <div class="print-header">
+            <img src="brasao.png" alt="Brasão" class="print-logo">
+            <h2>POLÍCIA PENAL DE SC</h2>
+            <p style="font-weight: 600; color: #555;">Coordenação de Atividades Operacionais</p>
+            <p style="font-size: 0.9rem; color: #777; margin-top: 4px;">SR07 – Superintendência Regional do Médio Vale do Itajaí</p>
+        </div>
+        <div id="print-qrcode"></div>
+        <div class="print-info">
+            <h3 id="print-placa"></h3>
+            <p id="print-modelo"></p>
+            <div style="margin-top: 30px; font-size: 0.85rem; color: #888;">
+                Utilize a câmera do celular no QR Code para rápido registro de saída ou retorno.
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
